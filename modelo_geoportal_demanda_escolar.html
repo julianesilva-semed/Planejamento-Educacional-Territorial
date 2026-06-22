@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoEduca Manaus — Protótipo de Geoportal</title>
+  <style>
+    :root{--navy:#12364a;--navy2:#0b2939;--teal:#07847b;--cyan:#38b7aa;--amber:#f1b53c;--red:#d95f54;--ink:#18323b;--muted:#687c82;--line:#d9e2e3;--paper:#f3f6f5;--white:#fff;--shadow:0 12px 36px rgba(9,39,54,.13)}
+    *{box-sizing:border-box} html,body{height:100%} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);overflow:hidden}
+    button,select,input{font:inherit}.app{height:100%;display:grid;grid-template-rows:64px 1fr}
+    header{display:grid;grid-template-columns:280px 1fr auto;align-items:center;gap:20px;padding:0 18px;background:var(--navy2);color:#fff;box-shadow:0 2px 18px rgba(0,0,0,.2);z-index:10}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.02em}.brandmark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--amber);color:var(--navy2);font-size:20px}.brand small{display:block;color:#9fc5d1;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+    .search{position:relative;max-width:640px}.search input{width:100%;padding:11px 15px 11px 40px;border:1px solid rgba(255,255,255,.16);border-radius:10px;color:#fff;background:rgba(255,255,255,.09);outline:none}.search input::placeholder{color:#b6cad1}.search span{position:absolute;left:14px;top:10px;color:#b6cad1}
+    .header-actions{display:flex;align-items:center;gap:10px}.prototype{padding:7px 10px;border-radius:7px;background:#6f4a00;color:#ffe6a2;font-size:.7rem;font-weight:900;letter-spacing:.07em}.round{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+    .workspace{min-height:0;display:grid;grid-template-columns:292px minmax(420px,1fr) 328px}
+    aside{min-height:0;background:#fff}.left{border-right:1px solid var(--line);overflow:auto}.right{border-left:1px solid var(--line);overflow:auto}.panel{padding:18px;border-bottom:1px solid var(--line)}
+    .panel-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+    label.caption{display:block;margin:12px 0 6px;font-size:.74rem;font-weight:800;color:var(--muted)} select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+    .layer{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:.88rem}.layer input{accent-color:var(--teal)}.swatch{width:13px;height:13px;border-radius:4px;background:var(--teal)}.swatch.heat{border-radius:50%;background:radial-gradient(circle,#dc5348 0 25%,#f1b53c 45%,rgba(241,181,60,.2) 70%)}.swatch.plot{background:transparent;border:2px dashed #8b5bd2}.swatch.risk{background:repeating-linear-gradient(45deg,#d95f54 0 2px,#ffd6d2 2px 4px)}.swatch.route{height:4px;border-radius:2px;background:#2479cf}
+    .scenario-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#eaf0f1;border-radius:10px}.scenario-tabs button{border:0;padding:9px 5px;border-radius:7px;background:transparent;color:var(--muted);font-size:.79rem;font-weight:800;cursor:pointer}.scenario-tabs button.active{background:#fff;color:var(--teal);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    .method-step{display:grid;grid-template-columns:29px 1fr;gap:9px;align-items:center;margin:10px 0;color:var(--muted);font-size:.8rem}.method-step b{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#eaf0f1;color:var(--navy)}.method-step.active{color:var(--teal);font-weight:800}.method-step.active b{background:#d8f2ee;color:var(--teal)}
+    .map-shell{position:relative;min-width:0;min-height:0;overflow:hidden;background:#18342c}.map{position:absolute;inset:0}.satellite{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);border:0;pointer-events:none;background:#18342c}.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}.map-top{position:absolute;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;align-items:start;pointer-events:none}.kpis{display:flex;gap:8px;flex-wrap:wrap}.kpi{min-width:128px;padding:10px 13px;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:var(--shadow);pointer-events:auto}.kpi small{display:block;color:var(--muted);font-size:.68rem;text-transform:uppercase;font-weight:800}.kpi strong{display:block;font-size:1.27rem;color:var(--navy)}.kpi em{font-style:normal;font-size:.7rem;color:var(--teal)}
+    .map-tools{display:grid;gap:7px;pointer-events:auto}.map-tools button{width:38px;height:38px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.1);cursor:pointer}
+    .map-label{font-size:13px;font-weight:900;fill:#fff;paint-order:stroke;stroke:#17313a;stroke-width:5px}.zone{stroke:#fff;stroke-width:3;transition:.2s;cursor:pointer}.zone:hover{stroke:var(--amber);stroke-width:5;filter:brightness(1.15)}.zone.norte{fill:rgba(35,157,132,.30)}.zone.leste{fill:rgba(217,95,84,.30)}.zone.sul{fill:rgba(62,123,197,.30)}.zone.oeste{fill:rgba(128,92,173,.30)}.zone.centro-oeste{fill:rgba(241,181,60,.34)}.zone.centro-sul{fill:rgba(52,184,180,.30)}.road{fill:none;stroke:#fff;stroke-width:5;opacity:.75}.road-minor{fill:none;stroke:#dbe6e1;stroke-width:2;opacity:.7}.river{fill:none;stroke:#78bdd2;stroke-width:25;opacity:.55}.heat-circle{mix-blend-mode:screen;filter:url(#blur)}
+    .school-marker{cursor:pointer}.school-marker circle{fill:var(--navy);stroke:#fff;stroke-width:3}.school-marker text{fill:#fff;font-size:11px;font-weight:900;text-anchor:middle}.school-marker:hover circle{fill:var(--teal)}
+    .plot-marker{cursor:pointer}.plot-marker polygon{fill:rgba(139,91,210,.15);stroke:#7243b7;stroke-width:3;stroke-dasharray:7 4}.plot-marker:hover polygon{fill:rgba(139,91,210,.28)}
+    .risk-area{fill:url(#riskPattern);stroke:#ca564d;stroke-width:1.5}.candidate-zone{fill:rgba(7,132,123,.13);stroke:var(--teal);stroke-width:3;stroke-dasharray:8 5}.hidden-layer{display:none!important}
+    .legend{position:absolute;left:18px;bottom:18px;width:208px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.95);box-shadow:var(--shadow);font-size:.73rem}.legend strong{display:block;margin-bottom:8px;color:var(--navy)}.legend-row{display:flex;align-items:center;gap:8px;margin:6px 0}.dot{width:11px;height:11px;border-radius:50%;background:var(--navy)}.dot.hot{background:#db554a}.dot.med{background:#f0b23b}.dash{width:18px;border-top:3px dashed #7243b7}
+    .map-note{position:absolute;right:18px;bottom:18px;max-width:330px;padding:8px 11px;border-radius:8px;background:rgba(11,41,57,.88);color:#fff;font-size:.7rem}.map-note b{color:#ffda7c}
+    .right h2{margin:3px 0 4px;color:var(--navy);font-size:1.25rem}.sub{color:var(--muted);font-size:.78rem}.status{display:inline-flex;margin-top:12px;padding:5px 8px;border-radius:99px;background:#e2f4ef;color:#08766f;font-size:.69rem;font-weight:900;text-transform:uppercase}
+    .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.metric{padding:11px;border-radius:10px;background:#f3f7f6}.metric small{display:block;color:var(--muted);font-size:.68rem}.metric b{font-size:1.05rem;color:var(--navy)}
+    .bar-block{margin:14px 0}.bar-head{display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:5px}.bar{height:8px;border-radius:99px;background:#e4ebeb;overflow:hidden}.bar i{display:block;height:100%;width:78%;background:linear-gradient(90deg,var(--amber),var(--red));border-radius:inherit}.bar.teal i{width:43%;background:var(--teal)}
+    .recommendation{padding:13px;border-left:4px solid var(--amber);border-radius:7px;background:#fff4d8;color:#684f15;font-size:.82rem}.recommendation strong{display:block;color:#6b4b00;margin-bottom:4px}
+    .candidate-list{display:grid;gap:9px}.candidate{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.candidate:hover{border-color:var(--teal);background:#f3fbf9}.rank{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#e5f3f1;color:var(--teal);font-weight:900}.candidate b{display:block;font-size:.83rem}.candidate small{color:var(--muted)}.score{font-weight:900;color:var(--teal)}
+    .empty{display:none;padding:35px 18px;text-align:center;color:var(--muted)}
+    @media(max-width:1050px){.workspace{grid-template-columns:250px 1fr}.right{display:none}.kpi:nth-child(n+3){display:none}}
+    @media(max-width:740px){body{overflow:auto}.app{height:auto;min-height:100%}header{grid-template-columns:1fr auto}.search{display:none}.workspace{display:block}.left{border:0}.map-shell{height:620px}.panel.method{display:none}.kpis{max-width:280px}.workspace>.right{display:block}.map-note{display:none}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><span class="brandmark">⌖</span><span>GeoEduca Manaus<small>Planejamento da rede escolar</small></span></div>
+      <div class="search"><span>⌕</span><input aria-label="Pesquisar" placeholder="Pesquisar escola, bairro, DDZ ou terreno..."></div>
+      <div class="header-actions"><span class="prototype">DADOS SIMULADOS</span><button class="round" title="Ajuda">?</button></div>
+    </header>
+
+    <div class="workspace">
+      <aside class="left">
+        <div class="panel">
+          <h2 class="panel-title">Recorte da análise <span>⌄</span></h2>
+          <label class="caption" for="stage">Etapa de ensino</label>
+          <select id="stage"><option>Pré-escola · 4–5 anos</option><option>Creche · 0–3 anos</option><option>Anos iniciais · 6–10 anos</option><option>Anos finais · 11–14 anos</option></select>
+          <label class="caption" for="horizon">Horizonte</label>
+          <select id="horizon"><option>Atual · 2026</option><option>Médio prazo · 2031</option><option>Longo prazo · 2036</option></select>
+          <label class="caption" for="territory">Território</label>
+          <select id="territory"><option>Manaus · área urbana</option><option>Zona Norte</option><option>Zona Sul</option><option>Zona Centro-Sul</option><option>Zona Centro-Oeste</option><option>Zona Leste</option><option>Zona Oeste</option></select>
+          <label class="caption" for="basemap">Mapa base</label>
+          <select id="basemap"><option>Google · Satélite</option></select>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">Camadas do mapa <span>6 ativas</span></h2>
+          <label class="layer"><input type="checkbox" data-layer="zones" checked><span class="swatch" style="background:#27a58c;border:2px solid #fff"></span>Zonas urbanas</label>
+          <label class="layer"><input type="checkbox" data-layer="heatLayer" checked><span class="swatch heat"></span>Demanda educacional</label>
+          <label class="layer"><input type="checkbox" data-layer="schoolLayer" checked><span class="swatch"></span>Escolas e capacidade</label>
+          <label class="layer"><input type="checkbox" data-layer="plotLayer" checked><span class="swatch plot"></span>Terrenos candidatos</label>
+          <label class="layer"><input type="checkbox" data-layer="riskLayer" checked><span class="swatch risk"></span>Restrições e risco</label>
+          <label class="layer"><input type="checkbox" data-layer="routeLayer" checked><span class="swatch route"></span>Rede de acesso</label>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">Cenário</h2>
+          <div class="scenario-tabs"><button class="active" data-scenario="current">Situação atual</button><button data-scenario="proposal">Nova unidade</button></div>
+        </div>
+        <div class="panel method">
+          <h2 class="panel-title">Etapa metodológica</h2>
+          <div class="method-step"><b>1</b><span>Diagnóstico da demanda</span></div>
+          <div class="method-step"><b>2</b><span>Oferta e capacidade</span></div>
+          <div class="method-step active"><b>3</b><span>Prioridade territorial</span></div>
+          <div class="method-step"><b>4</b><span>Alternativas de intervenção</span></div>
+          <div class="method-step"><b>5</b><span>Viabilidade dos terrenos</span></div>
+        </div>
+      </aside>
+
+      <main class="map-shell" aria-label="Mapa demonstrativo do geoportal">
+        <div class="map">
+          <iframe class="satellite" title="Google Maps em modo satélite — Manaus" src="https://maps.google.com/maps?q=-3.1190,-60.0217&amp;t=k&amp;z=11&amp;output=embed" loading="eager" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <svg viewBox="0 0 1000 760" role="img" aria-label="Representação esquemática de um mapa urbano com demanda escolar, escolas e terrenos">
+            <defs>
+              <filter id="blur"><feGaussianBlur stdDeviation="24"/></filter>
+              <pattern id="riskPattern" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#ffd9d5"/><line x1="0" y1="0" x2="0" y2="9" stroke="#d95f54" stroke-width="3"/></pattern>
+            </defs>
+            <g id="zones">
+              <path class="zone norte" data-zone="Zona Norte" data-priority="Alta" data-demand="1.480" data-deficit="−231" data-growth="+14,2%" data-time="26 min" d="M280 45 L650 50 710 265 500 330 360 250 270 230Z"/>
+              <path class="zone leste" data-zone="Zona Leste" data-priority="Crítica" data-demand="1.720" data-deficit="−288" data-growth="+11,8%" data-time="28 min" d="M650 50 L960 120 960 520 720 520 620 460 500 330 710 265Z"/>
+              <path class="zone centro-sul" data-zone="Zona Centro-Sul" data-priority="Moderada" data-demand="410" data-deficit="−24" data-growth="+3,1%" data-time="16 min" d="M360 250 L500 330 620 460 430 480 310 370Z"/>
+              <path class="zone centro-oeste" data-zone="Zona Centro-Oeste" data-priority="Moderada" data-demand="385" data-deficit="−31" data-growth="+4,4%" data-time="18 min" d="M170 210 L360 250 310 370 430 480 230 510 120 380Z"/>
+              <path class="zone oeste" data-zone="Zona Oeste" data-priority="Alta" data-demand="455" data-deficit="−76" data-growth="+6,7%" data-time="22 min" d="M30 300 L170 210 120 380 230 510 160 650 20 570Z"/>
+              <path class="zone sul" data-zone="Zona Sul" data-priority="Alta" data-demand="370" data-deficit="−62" data-growth="+2,6%" data-time="21 min" d="M230 510 L430 480 620 460 720 520 730 670 160 650Z"/>
+              <text x="415" y="165" class="map-label">ZONA NORTE</text><text x="760" y="310" class="map-label">ZONA LESTE</text><text x="405" y="390" class="map-label">CENTRO-SUL</text><text x="175" y="355" class="map-label">CENTRO-OESTE</text><text x="75" y="475" class="map-label">OESTE</text><text x="450" y="590" class="map-label">ZONA SUL</text>
+            </g>
+            <g id="routeLayer">
+              <path class="road" d="M110 460 C300 390 470 410 850 160"/><path class="road" d="M210 95 C350 250 560 320 890 430"/><path class="road" d="M320 570 C460 450 650 360 910 315"/>
+              <path class="road-minor" d="M120 240 L830 510"/><path class="road-minor" d="M430 90 L400 560"/><path class="road-minor" d="M650 90 L600 530"/>
+            </g>
+            <g id="heatLayer">
+              <circle class="heat-circle" cx="260" cy="180" r="88" fill="#efbf39" opacity=".52"/><circle class="heat-circle" cx="685" cy="195" r="106" fill="#e15e4e" opacity=".63"/><circle class="heat-circle" cx="800" cy="350" r="92" fill="#e15e4e" opacity=".48"/><circle class="heat-circle" cx="400" cy="440" r="72" fill="#f2c84b" opacity=".42"/>
+            </g>
+            <g id="riskLayer">
+              <path class="risk-area" d="M690 420 Q780 350 880 405 L835 510 Q735 525 690 420Z"/><path class="river" d="M65 330 Q280 280 440 355 T910 285"/>
+            </g>
+            <g id="proposalLayer" class="hidden-layer"><circle class="candidate-zone" cx="690" cy="210" r="145"/><text x="610" y="85" class="map-label" fill="#087f78">COBERTURA PROPOSTA · 20 MIN</text></g>
+            <g id="schoolLayer">
+              <g class="school-marker" data-name="E.M. Solimões" data-type="Escola municipal" data-capacity="92%" data-balance="−48 vagas" transform="translate(235 210)"><circle r="15"/><text y="4">E</text></g>
+              <g class="school-marker" data-name="CMEI Ipê" data-type="Educação infantil" data-capacity="104%" data-balance="−71 vagas" transform="translate(535 215)"><circle r="15"/><text y="4">C</text></g>
+              <g class="school-marker" data-name="E.M. Rio Tarumã" data-type="Escola municipal" data-capacity="87%" data-balance="+32 vagas" transform="translate(775 300)"><circle r="15"/><text y="4">E</text></g>
+              <g class="school-marker" data-name="CMEI Vitória-Régia" data-type="Educação infantil" data-capacity="99%" data-balance="−23 vagas" transform="translate(430 465)"><circle r="15"/><text y="4">C</text></g>
+              <g class="school-marker" data-name="E.M. Encontro das Águas" data-type="Escola municipal" data-capacity="76%" data-balance="+85 vagas" transform="translate(650 430)"><circle r="15"/><text y="4">E</text></g>
+            </g>
+            <g id="plotLayer">
+              <g class="plot-marker" data-plot="Terreno A · Cidade Nova" data-score="86/100" data-area="12.400 m²"><polygon points="650,150 720,135 755,190 715,245 645,220"/></g>
+              <g class="plot-marker" data-plot="Terreno B · Jorge Teixeira" data-score="78/100" data-area="9.800 m²"><polygon points="825,300 885,290 905,345 850,372 810,340"/></g>
+              <g class="plot-marker" data-plot="Terreno C · Nova Esperança" data-score="64/100" data-area="15.100 m²"><polygon points="290,345 350,335 375,390 315,415 275,380"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="map-top">
+          <div class="kpis">
+            <div class="kpi"><small>Demanda estimada</small><strong id="demandKpi">4.820</strong><em>crianças de 4–5 anos</em></div>
+            <div class="kpi"><small>Déficit acessível</small><strong id="deficitKpi">−612</strong><em id="deficitNote">vagas no cenário atual</em></div>
+            <div class="kpi"><small>Fora da cobertura</small><strong id="coverageKpi">18,7%</strong><em>acima do tempo pactuado</em></div>
+          </div>
+          <div class="map-tools"><button aria-label="Aumentar zoom">+</button><button aria-label="Diminuir zoom">−</button><button aria-label="Centralizar mapa">⌂</button></div>
+        </div>
+        <div class="legend"><strong>Legenda · prioridade</strong><div class="legend-row"><span class="dot hot"></span>Alta demanda / déficit</div><div class="legend-row"><span class="dot med"></span>Demanda moderada</div><div class="legend-row"><span class="dot"></span>Unidade educacional</div><div class="legend-row"><span class="dash"></span>Terreno candidato</div></div>
+        <div class="map-note"><b>GOOGLE SATÉLITE</b> · incorporação demonstrativa. Limites esquemáticos baseados no <a href="https://www.manaus.am.gov.br/implurb/wp-content/uploads/sites/13/2023/06/MAPA-ANEXO-I-ZONA-EXPANSAO-URBANA-E-ZONA-URBANA.pdf" target="_blank" rel="noopener" style="color:#ffda7c">mapa do Implurb</a>; em produção, usar GeoJSON oficial e chave da Google Maps Platform.</div>
+      </main>
+
+      <aside class="right">
+        <div class="panel" id="detailPanel">
+          <span class="sub">Zona urbana selecionada</span><h2>Zona Leste</h2><span class="status">Prioridade crítica</span>
+          <div class="metric-grid"><div class="metric"><small>Demanda estimada</small><b>1.720</b></div><div class="metric"><small>Saldo acessível</small><b>−288</b></div><div class="metric"><small>Crescimento 5 anos</small><b>+11,8%</b></div><div class="metric"><small>Tempo mediano</small><b>28 min</b></div></div>
+          <div class="bar-block"><div class="bar-head"><span>Pressão sobre a oferta</span><b>84%</b></div><div class="bar"><i style="width:84%"></i></div></div>
+          <div class="bar-block"><div class="bar-head"><span>Qualidade dos dados</span><b>43%</b></div><div class="bar teal"><i></i></div></div>
+        </div>
+        <div class="panel"><div class="recommendation"><strong>Leitura do modelo</strong>A área combina déficit, deslocamento elevado e crescimento habitacional. Recomenda-se comparar ampliação, reorganização e nova unidade antes de escolher o terreno.</div></div>
+        <div class="panel">
+          <h2 class="panel-title">Terrenos candidatos <span>3</span></h2>
+          <div class="candidate-list">
+            <div class="candidate"><span class="rank">1</span><span><b>Terreno A · Cidade Nova</b><small>12.400 m² · elegível</small></span><span class="score">86</span></div>
+            <div class="candidate"><span class="rank">2</span><span><b>Terreno B · Jorge Teixeira</b><small>9.800 m² · elegível</small></span><span class="score">78</span></div>
+            <div class="candidate"><span class="rank">3</span><span><b>Terreno C · Nova Esperança</b><small>15.100 m² · condicionantes</small></span><span class="score">64</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll('[data-layer]').forEach(input=>input.addEventListener('change',()=>{
+      document.getElementById(input.dataset.layer).classList.toggle('hidden-layer',!input.checked);
+    }));
+    document.querySelectorAll('[data-scenario]').forEach(button=>button.addEventListener('click',()=>{
+      document.querySelectorAll('[data-scenario]').forEach(item=>item.classList.toggle('active',item===button));
+      const proposed=button.dataset.scenario==='proposal';
+      document.getElementById('proposalLayer').classList.toggle('hidden-layer',!proposed);
+      document.getElementById('deficitKpi').textContent=proposed?'−112':'−612';
+      document.getElementById('coverageKpi').textContent=proposed?'7,2%':'18,7%';
+      document.getElementById('deficitNote').textContent=proposed?'após a intervenção':'vagas no cenário atual';
+    }));
+    document.querySelectorAll('.school-marker').forEach(marker=>marker.addEventListener('click',()=>{
+      const d=marker.dataset; document.getElementById('detailPanel').innerHTML=`<span class="sub">Unidade selecionada</span><h2>${d.name}</h2><span class="status">${d.type}</span><div class="metric-grid"><div class="metric"><small>Ocupação</small><b>${d.capacity}</b></div><div class="metric"><small>Saldo operacional</small><b>${d.balance}</b></div><div class="metric"><small>Etapa visualizada</small><b>Pré-escola</b></div><div class="metric"><small>Dados</small><b>Simulados</b></div></div>`;
+    }));
+    document.querySelectorAll('.plot-marker').forEach(marker=>marker.addEventListener('click',()=>{
+      const d=marker.dataset; document.getElementById('detailPanel').innerHTML=`<span class="sub">Terreno selecionado</span><h2>${d.plot}</h2><span class="status">Candidato</span><div class="metric-grid"><div class="metric"><small>Nota técnica</small><b>${d.score}</b></div><div class="metric"><small>Área</small><b>${d.area}</b></div><div class="metric"><small>Situação</small><b>Elegível</b></div><div class="metric"><small>Dados</small><b>Simulados</b></div></div>`;
+    }));
+    const zoneShapes=[...document.querySelectorAll('.zone')];
+    function showZone(zone){
+      const d=zone.dataset;
+      document.getElementById('detailPanel').innerHTML=`<span class="sub">Zona urbana selecionada</span><h2>${d.zone}</h2><span class="status">Prioridade ${d.priority}</span><div class="metric-grid"><div class="metric"><small>Demanda estimada</small><b>${d.demand}</b></div><div class="metric"><small>Saldo acessível</small><b>${d.deficit}</b></div><div class="metric"><small>Crescimento 5 anos</small><b>${d.growth}</b></div><div class="metric"><small>Tempo mediano</small><b>${d.time}</b></div></div><div class="bar-block"><div class="bar-head"><span>Leitura territorial</span><b>Dados simulados</b></div><div class="bar"><i></i></div></div>`;
+    }
+    zoneShapes.forEach(zone=>zone.addEventListener('click',()=>showZone(zone)));
+    document.getElementById('territory').addEventListener('change',event=>{
+      const zone=zoneShapes.find(item=>item.dataset.zone===event.target.value);
+      if(zone) showZone(zone);
+    });
+  </script>
+</body>
+</html>

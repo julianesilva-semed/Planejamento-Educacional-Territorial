@@ -10,9 +10,9 @@
     *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(circle at 12% 8%,#dff2ed,transparent 32rem),var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
     main{width:min(1050px,calc(100% - 32px));margin:auto;padding:72px 0}.tag{display:inline-block;padding:6px 10px;border-radius:99px;color:#fff;background:var(--teal);font-size:.72rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
     h1{max-width:780px;margin:18px 0 14px;color:var(--navy);font-size:clamp(2.5rem,6vw,5rem);line-height:1;letter-spacing:-.055em}header p{max-width:720px;color:var(--muted);font-size:1.16rem;line-height:1.6}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:42px}.card{display:flex;min-height:280px;flex-direction:column;padding:28px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(18,54,74,.08)}
-    .number{display:grid;width:42px;height:42px;place-items:center;border-radius:12px;color:var(--navy);background:#e3eef1;font-weight:900}.card:last-child .number{background:#fff0c9}.card h2{margin:22px 0 9px;color:var(--navy);font-size:1.55rem}.card p{margin:0 0 24px;color:var(--muted);line-height:1.55}.card a{display:inline-flex;align-items:center;justify-content:center;margin-top:auto;padding:12px 16px;border-radius:10px;color:#fff;background:var(--teal);font-weight:850;text-decoration:none}.card:last-child a{color:var(--navy);background:var(--amber)}
-    footer{margin-top:38px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}@media(max-width:700px){main{padding-top:44px}.grid{grid-template-columns:1fr}}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px}.card{display:flex;min-height:280px;flex-direction:column;padding:28px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(18,54,74,.08)}
+    .number{display:grid;width:42px;height:42px;place-items:center;border-radius:12px;color:var(--navy);background:#e3eef1;font-weight:900}.card:nth-child(2) .number{background:#fff0c9}.card:nth-child(3) .number{background:#dff7ef}.card h2{margin:22px 0 9px;color:var(--navy);font-size:1.55rem}.card p{margin:0 0 24px;color:var(--muted);line-height:1.55}.card a{display:inline-flex;align-items:center;justify-content:center;margin-top:auto;padding:12px 16px;border-radius:10px;color:#fff;background:var(--teal);font-weight:850;text-decoration:none}.card:nth-child(2) a{color:var(--navy);background:var(--amber)}
+    footer{margin-top:38px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:700px){main{padding-top:44px}.grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -34,6 +34,12 @@
         <h2>Modelo de geoportal</h2>
         <p>Explore o protótipo interativo com zonas urbanas, demanda simulada, escolas, terrenos e comparação de cenários.</p>
         <a href="modelo_geoportal_demanda_escolar.html">Abrir geoportal</a>
+      </article>
+      <article class="card">
+        <span class="number">03</span>
+        <h2>Manual técnico</h2>
+        <p>Veja o passo a passo de configuração, prompts, validação e publicação do HTML no GitHub Pages.</p>
+        <a href="manual_tecnico_metodologia_demanda.html">Abrir manual</a>
       </article>
     </section>
     <footer>Projeto demonstrativo — os valores analíticos apresentados no geoportal são simulados.</footer>

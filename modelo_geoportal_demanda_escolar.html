@@ -9,7 +9,7 @@
     *{box-sizing:border-box} html,body{height:100%} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);overflow:hidden}
     button,select,input{font:inherit}.app{height:100%;display:grid;grid-template-rows:64px 1fr}
     header{display:grid;grid-template-columns:280px 1fr auto;align-items:center;gap:20px;padding:0 18px;background:var(--navy2);color:#fff;box-shadow:0 2px 18px rgba(0,0,0,.2);z-index:10}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.02em}.brandmark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--amber);color:var(--navy2);font-size:20px}.brand small{display:block;color:#9fc5d1;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.02em}.brand h1{margin:0;font:inherit}.brandmark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--amber);color:var(--navy2);font-size:20px}.brand small{display:block;color:#9fc5d1;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
     .search{position:relative;max-width:640px}.search input{width:100%;padding:11px 15px 11px 40px;border:1px solid rgba(255,255,255,.16);border-radius:10px;color:#fff;background:rgba(255,255,255,.09);outline:none}.search input::placeholder{color:#b6cad1}.search span{position:absolute;left:14px;top:10px;color:#b6cad1}
     .header-actions{display:flex;align-items:center;gap:10px}.prototype{padding:7px 10px;border-radius:7px;background:#6f4a00;color:#ffe6a2;font-size:.7rem;font-weight:900;letter-spacing:.07em}.round{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
     .workspace{min-height:0;display:grid;grid-template-columns:292px minmax(420px,1fr) 328px}
@@ -40,7 +40,7 @@
 <body>
   <div class="app">
     <header>
-      <div class="brand"><span class="brandmark">⌖</span><span>GeoEduca Manaus<small>Planejamento da rede escolar</small></span></div>
+      <div class="brand"><span class="brandmark">⌖</span><h1>GeoEduca Manaus<small>Planejamento da rede escolar</small></h1></div>
       <div class="search"><span>⌕</span><input aria-label="Pesquisar" placeholder="Pesquisar escola, bairro, DDZ ou terreno..."></div>
       <div class="header-actions"><span class="prototype">DADOS SIMULADOS</span><button class="round" title="Ajuda">?</button></div>
     </header>
@@ -83,7 +83,7 @@
 
       <main class="map-shell" aria-label="Mapa demonstrativo do geoportal">
         <div class="map">
-          <iframe class="satellite" title="Google Maps em modo satélite — Manaus" src="https://maps.google.com/maps?q=-3.1190,-60.0217&amp;t=k&amp;z=11&amp;output=embed" loading="eager" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <iframe class="satellite" title="Google Maps em modo satélite — Manaus" src="https://maps.google.com/maps?q=-3.052665,-59.969263&amp;t=k&amp;z=12&amp;output=embed" loading="eager" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           <svg viewBox="0 0 1000 760" role="img" aria-label="Representação esquemática de um mapa urbano com demanda escolar, escolas e terrenos">
             <defs>
               <filter id="blur"><feGaussianBlur stdDeviation="24"/></filter>
@@ -132,7 +132,7 @@
           <div class="map-tools"><button aria-label="Aumentar zoom">+</button><button aria-label="Diminuir zoom">−</button><button aria-label="Centralizar mapa">⌂</button></div>
         </div>
         <div class="legend"><strong>Legenda · prioridade</strong><div class="legend-row"><span class="dot hot"></span>Alta demanda / déficit</div><div class="legend-row"><span class="dot med"></span>Demanda moderada</div><div class="legend-row"><span class="dot"></span>Unidade educacional</div><div class="legend-row"><span class="dash"></span>Terreno candidato</div></div>
-        <div class="map-note"><b>GOOGLE SATÉLITE</b> · incorporação demonstrativa. Limites esquemáticos baseados no <a href="https://www.manaus.am.gov.br/implurb/wp-content/uploads/sites/13/2023/06/MAPA-ANEXO-I-ZONA-EXPANSAO-URBANA-E-ZONA-URBANA.pdf" target="_blank" rel="noopener" style="color:#ffda7c">mapa do Implurb</a>; em produção, usar GeoJSON oficial e chave da Google Maps Platform.</div>
+        <div class="map-note"><b>GOOGLE SATÉLITE</b> · polígonos carregados da base pública <a href="https://gis.ipaam.am.gov.br/server/rest/services/01_Publicacoes_MPF/zonas_adm_manaus_semef/FeatureServer/7" target="_blank" rel="noopener" style="color:#ffda7c">Zonas Administrativas de Manaus (SEMEF/IPAAM)</a>; nomes conferidos pela divisão oficial do Implurb.</div>
       </main>
 
       <aside class="right">
@@ -155,6 +155,206 @@
     </div>
   </div>
   <script>
+    const svgNS='http://www.w3.org/2000/svg';
+    const mapView={centerLon:-59.969263,centerLat:-3.052665,zoom:12,width:1000,height:760};
+    let currentGeojson=null;
+    let projectCoordinate=([lon,lat])=>[lon,lat];
+    let zoneShapes=[];
+
+    const schools=[
+      {name:'E.M. Solimões', type:'Escola municipal', capacity:'92%', balance:'−48 vagas', lon:-60.0648, lat:-3.0308, symbol:'E'},
+      {name:'CMEI Ipê', type:'Educação infantil', capacity:'104%', balance:'−71 vagas', lon:-59.9652, lat:-3.0346, symbol:'C'},
+      {name:'E.M. Rio Tarumã', type:'Escola municipal', capacity:'87%', balance:'+32 vagas', lon:-60.0894, lat:-3.0142, symbol:'E'},
+      {name:'CMEI Vitória-Régia', type:'Educação infantil', capacity:'99%', balance:'−23 vagas', lon:-60.0065, lat:-3.0857, symbol:'C'},
+      {name:'E.M. Encontro das Águas', type:'Escola municipal', capacity:'76%', balance:'+85 vagas', lon:-59.9135, lat:-3.0955, symbol:'E'}
+    ];
+    const plots=[
+      {plot:'Terreno A · Cidade Nova', score:'86/100', area:'12.400 m²', lon:-59.9996, lat:-3.0067},
+      {plot:'Terreno B · Jorge Teixeira', score:'78/100', area:'9.800 m²', lon:-59.9318, lat:-3.0438},
+      {plot:'Terreno C · Nova Esperança', score:'64/100', area:'15.100 m²', lon:-60.0105, lat:-3.1322}
+    ];
+
+    function element(name,attrs={}){
+      const node=document.createElementNS(svgNS,name);
+      Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,value));
+      return node;
+    }
+    function allCoordinates(geometry){
+      const out=[];
+      const walk=value=>{
+        if(typeof value?.[0]==='number') out.push(value);
+        else value.forEach(walk);
+      };
+      walk(geometry.coordinates);
+      return out;
+    }
+    function ringPath(ring){
+      return ring.map((coord,index)=>{
+        const [x,y]=projectCoordinate(coord);
+        return `${index?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+      }).join(' ')+' Z';
+    }
+    function geometryPath(geometry){
+      const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates;
+      return polygons.flatMap(poly=>poly.map(ringPath)).join(' ');
+    }
+    function mercatorPoint(lon,lat,zoom){
+      const sin=Math.sin(lat*Math.PI/180);
+      const world=256*Math.pow(2,zoom);
+      return {
+        x:(lon+180)/360*world,
+        y:(0.5-Math.log((1+sin)/(1-sin))/(4*Math.PI))*world
+      };
+    }
+    function updateMapViewport(){
+      const shell=document.querySelector('.map-shell');
+      const svg=document.querySelector('.map svg');
+      mapView.width=Math.max(1,Math.round(shell.clientWidth));
+      mapView.height=Math.max(1,Math.round(shell.clientHeight));
+      svg.setAttribute('viewBox',`0 0 ${mapView.width} ${mapView.height}`);
+    }
+    function setProjection(){
+      updateMapViewport();
+      const center=mercatorPoint(mapView.centerLon,mapView.centerLat,mapView.zoom);
+      projectCoordinate=([lon,lat])=>{
+        const point=mercatorPoint(lon,lat,mapView.zoom);
+        return [
+          point.x-center.x+mapView.width/2,
+          point.y-center.y+mapView.height/2
+        ];
+      };
+    }
+    function showZone(zone){
+      const d=zone.dataset;
+      document.getElementById('detailPanel').innerHTML=`<span class="sub">Zona urbana selecionada</span><h2>${d.zone}</h2><span class="status">Prioridade ${d.priority}</span><div class="metric-grid"><div class="metric"><small>Demanda estimada</small><b>${d.demand}</b></div><div class="metric"><small>Saldo acessível</small><b>${d.deficit}</b></div><div class="metric"><small>Crescimento 5 anos</small><b>${d.growth}</b></div><div class="metric"><small>Tempo mediano</small><b>${d.time}</b></div></div><div class="bar-block"><div class="bar-head"><span>Leitura territorial</span><b>SEMEF/IPAAM + dados simulados</b></div><div class="bar"><i></i></div></div>`;
+    }
+    function drawZones(geojson){
+      currentGeojson=geojson;
+      setProjection();
+      const group=document.getElementById('zones');
+      group.innerHTML='';
+      zoneShapes=geojson.features.map(feature=>{
+        const p=feature.properties;
+        const path=element('path',{
+          class:'zone',
+          d:geometryPath(feature.geometry),
+          fill:p.color,
+          'fill-opacity':'.38',
+          'data-zone':`Zona ${p.zona}`,
+          'data-priority':p.priority,
+          'data-demand':p.demand,
+          'data-deficit':p.deficit,
+          'data-growth':p.growth,
+          'data-time':p.time
+        });
+        path.addEventListener('click',()=>showZone(path));
+        group.appendChild(path);
+        const [x,y]=projectCoordinate(p.centroid);
+        const label=element('text',{x:x.toFixed(1),y:y.toFixed(1),class:'map-label'});
+        label.textContent=`ZONA ${p.zona.toUpperCase()}`;
+        group.appendChild(label);
+        return path;
+      });
+      drawContextLayers();
+      const east=zoneShapes.find(zone=>zone.dataset.zone==='Zona Leste');
+      if(east) showZone(east);
+    }
+    function drawContextLayers(){
+      drawHeatLayer();
+      drawRouteLayer();
+      drawRiskLayer();
+      drawProposalLayer();
+      drawSchools();
+      drawPlots();
+    }
+    function drawHeatLayer(){
+      const layer=document.getElementById('heatLayer');
+      layer.innerHTML='';
+      [
+        [-60.02,-3.02,88,'#efbf39','.50'],
+        [-59.95,-3.04,112,'#e15e4e','.62'],
+        [-59.90,-3.075,92,'#e15e4e','.46'],
+        [-60.01,-3.09,72,'#f2c84b','.40']
+      ].forEach(([lon,lat,r,fill,opacity])=>{
+        const [cx,cy]=projectCoordinate([lon,lat]);
+        layer.appendChild(element('circle',{class:'heat-circle',cx,cy,r,fill,opacity}));
+      });
+    }
+    function drawRouteLayer(){
+      const layer=document.getElementById('routeLayer');
+      layer.innerHTML='';
+      const routes=[
+        [[-60.105,-3.085],[-60.045,-3.055],[-59.98,-3.045],[-59.87,-3.03]],
+        [[-60.085,-2.985],[-60.02,-3.035],[-59.96,-3.07],[-59.875,-3.105]],
+        [[-60.055,-3.145],[-60.015,-3.095],[-59.95,-3.055],[-59.86,-3.048]]
+      ];
+      routes.forEach((route,index)=>{
+        const d=route.map((coord,i)=>{
+          const [x,y]=projectCoordinate(coord);
+          return `${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+        }).join(' ');
+        layer.appendChild(element('path',{class:index?'road-minor':'road',d}));
+      });
+    }
+    function drawRiskLayer(){
+      const layer=document.getElementById('riskLayer');
+      layer.innerHTML='';
+      const river=[[-60.13,-3.12],[-60.06,-3.15],[-59.99,-3.16],[-59.91,-3.145],[-59.83,-3.115]];
+      const riverD=river.map((coord,i)=>{
+        const [x,y]=projectCoordinate(coord);
+        return `${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+      }).join(' ');
+      layer.appendChild(element('path',{class:'river',d:riverD}));
+      const risk=[[-59.91,-3.075],[-59.87,-3.055],[-59.845,-3.085],[-59.88,-3.12],[-59.925,-3.105]];
+      const riskD=risk.map((coord,i)=>{
+        const [x,y]=projectCoordinate(coord);
+        return `${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+      }).join(' ')+' Z';
+      layer.appendChild(element('path',{class:'risk-area',d:riskD}));
+    }
+    function drawProposalLayer(){
+      const layer=document.getElementById('proposalLayer');
+      layer.innerHTML='';
+      const [cx,cy]=projectCoordinate([-59.965,-3.035]);
+      layer.appendChild(element('circle',{class:'candidate-zone',cx,cy,r:145}));
+      const label=element('text',{x:cx-84,y:cy-128,class:'map-label',fill:'#087f78'});
+      label.textContent='COBERTURA PROPOSTA · 20 MIN';
+      layer.appendChild(label);
+    }
+    function drawSchools(){
+      const layer=document.getElementById('schoolLayer');
+      layer.innerHTML='';
+      schools.forEach(item=>{
+        const [x,y]=projectCoordinate([item.lon,item.lat]);
+        const marker=element('g',{class:'school-marker',transform:`translate(${x.toFixed(1)} ${y.toFixed(1)})`});
+        Object.assign(marker.dataset,item);
+        marker.appendChild(element('circle',{r:15}));
+        const text=element('text',{y:4});
+        text.textContent=item.symbol;
+        marker.appendChild(text);
+        marker.addEventListener('click',()=>{
+          const d=marker.dataset;
+          document.getElementById('detailPanel').innerHTML=`<span class="sub">Unidade selecionada</span><h2>${d.name}</h2><span class="status">${d.type}</span><div class="metric-grid"><div class="metric"><small>Ocupação</small><b>${d.capacity}</b></div><div class="metric"><small>Saldo operacional</small><b>${d.balance}</b></div><div class="metric"><small>Etapa visualizada</small><b>Pré-escola</b></div><div class="metric"><small>Dados</small><b>Simulados</b></div></div>`;
+        });
+        layer.appendChild(marker);
+      });
+    }
+    function drawPlots(){
+      const layer=document.getElementById('plotLayer');
+      layer.innerHTML='';
+      plots.forEach(item=>{
+        const [x,y]=projectCoordinate([item.lon,item.lat]);
+        const marker=element('g',{class:'plot-marker'});
+        Object.assign(marker.dataset,item);
+        marker.appendChild(element('polygon',{points:`${x-34},${y-22} ${x+31},${y-28} ${x+48},${y+20} ${x-12},${y+42} ${x-44},${y+10}`}));
+        marker.addEventListener('click',()=>{
+          const d=marker.dataset;
+          document.getElementById('detailPanel').innerHTML=`<span class="sub">Terreno selecionado</span><h2>${d.plot}</h2><span class="status">Candidato</span><div class="metric-grid"><div class="metric"><small>Nota técnica</small><b>${d.score}</b></div><div class="metric"><small>Área</small><b>${d.area}</b></div><div class="metric"><small>Situação</small><b>Elegível</b></div><div class="metric"><small>Dados</small><b>Simulados</b></div></div>`;
+        });
+        layer.appendChild(marker);
+      });
+    }
+
     document.querySelectorAll('[data-layer]').forEach(input=>input.addEventListener('change',()=>{
       document.getElementById(input.dataset.layer).classList.toggle('hidden-layer',!input.checked);
     }));
@@ -166,21 +366,18 @@
       document.getElementById('coverageKpi').textContent=proposed?'7,2%':'18,7%';
       document.getElementById('deficitNote').textContent=proposed?'após a intervenção':'vagas no cenário atual';
     }));
-    document.querySelectorAll('.school-marker').forEach(marker=>marker.addEventListener('click',()=>{
-      const d=marker.dataset; document.getElementById('detailPanel').innerHTML=`<span class="sub">Unidade selecionada</span><h2>${d.name}</h2><span class="status">${d.type}</span><div class="metric-grid"><div class="metric"><small>Ocupação</small><b>${d.capacity}</b></div><div class="metric"><small>Saldo operacional</small><b>${d.balance}</b></div><div class="metric"><small>Etapa visualizada</small><b>Pré-escola</b></div><div class="metric"><small>Dados</small><b>Simulados</b></div></div>`;
-    }));
-    document.querySelectorAll('.plot-marker').forEach(marker=>marker.addEventListener('click',()=>{
-      const d=marker.dataset; document.getElementById('detailPanel').innerHTML=`<span class="sub">Terreno selecionado</span><h2>${d.plot}</h2><span class="status">Candidato</span><div class="metric-grid"><div class="metric"><small>Nota técnica</small><b>${d.score}</b></div><div class="metric"><small>Área</small><b>${d.area}</b></div><div class="metric"><small>Situação</small><b>Elegível</b></div><div class="metric"><small>Dados</small><b>Simulados</b></div></div>`;
-    }));
-    const zoneShapes=[...document.querySelectorAll('.zone')];
-    function showZone(zone){
-      const d=zone.dataset;
-      document.getElementById('detailPanel').innerHTML=`<span class="sub">Zona urbana selecionada</span><h2>${d.zone}</h2><span class="status">Prioridade ${d.priority}</span><div class="metric-grid"><div class="metric"><small>Demanda estimada</small><b>${d.demand}</b></div><div class="metric"><small>Saldo acessível</small><b>${d.deficit}</b></div><div class="metric"><small>Crescimento 5 anos</small><b>${d.growth}</b></div><div class="metric"><small>Tempo mediano</small><b>${d.time}</b></div></div><div class="bar-block"><div class="bar-head"><span>Leitura territorial</span><b>Dados simulados</b></div><div class="bar"><i></i></div></div>`;
-    }
-    zoneShapes.forEach(zone=>zone.addEventListener('click',()=>showZone(zone)));
     document.getElementById('territory').addEventListener('change',event=>{
       const zone=zoneShapes.find(item=>item.dataset.zone===event.target.value);
       if(zone) showZone(zone);
+    });
+    fetch('zoneamento_manaus_administrativo.geojson')
+      .then(response=>response.json())
+      .then(drawZones)
+      .catch(error=>console.error('Não foi possível carregar o zoneamento de Manaus.',error));
+    let resizeTimer;
+    window.addEventListener('resize',()=>{
+      clearTimeout(resizeTimer);
+      resizeTimer=setTimeout(()=>{ if(currentGeojson) drawZones(currentGeojson); },150);
     });
   </script>
 </body>

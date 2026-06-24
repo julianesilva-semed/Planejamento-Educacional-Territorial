@@ -56,6 +56,8 @@
     }
     .header-inner { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.02em; }
+    .brand-logo { display: flex; align-items: center; padding: 5px 8px; border-radius: 12px; background: #000; box-shadow: 0 10px 22px rgba(0,0,0,.22); }
+    .brand-logo img { display: block; width: 174px; max-width: 38vw; height: auto; }
     .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; background: var(--amber); color: var(--navy); border-radius: 10px; font-size: 18px; }
     nav { display: flex; flex-wrap: wrap; gap: 18px; }
     nav a { color: rgba(255,255,255,.82); text-decoration: none; font-size: .9rem; font-weight: 700; }
@@ -180,6 +182,7 @@
 
     footer { padding: 34px 0 48px; color: var(--muted); font-size: .88rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-top: 24px; }
+    .footer-credit { color: var(--navy); font-weight: 800; }
 
     @media (max-width: 850px) {
       nav { display: none; }
@@ -227,7 +230,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">⌖</span><span>Planejamento Educacional Territorial</span></div>
+      <div class="brand"><span class="brand-logo"><img src="assets/logo_prefeitura_manaus.png" alt="Logo da Prefeitura de Manaus - Gente que trabalha"></span><span>Planejamento Educacional Territorial</span></div>
       <nav aria-label="Navegação principal">
         <a href="#logica">Lógica</a>
         <a href="#metodo">Método</a>
@@ -542,7 +545,10 @@
   </main>
 
   <footer>
-    <div class="container footer-inner"><span>Metodologia para apoio ao planejamento da rede municipal de ensino de Manaus.</span><span>Fontes verificadas em 22 de junho de 2026.</span></div>
+    <div class="container footer-inner">
+      <span>Metodologia para apoio ao planejamento da rede municipal de ensino de Manaus.<br><span class="footer-credit">Desenvolvido por Juliane Santos da Silva, Técnica em Geoprocessamento pela Secretaria Municipal de Educação - SEMED.</span></span>
+      <span>Fontes verificadas em 22 de junho de 2026.</span>
+    </div>
   </footer>
 
   <script>

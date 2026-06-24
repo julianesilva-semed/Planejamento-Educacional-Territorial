@@ -77,6 +77,20 @@
       color:var(--azul-900);
       letter-spacing:-.02em;
     }
+    .brand-logo{
+      display:flex;
+      align-items:center;
+      padding:6px 10px;
+      border-radius:14px;
+      background:#000;
+      box-shadow:0 10px 24px rgba(8,35,63,.18);
+    }
+    .brand-logo img{
+      display:block;
+      width:190px;
+      max-width:42vw;
+      height:auto;
+    }
     .brand-mark{
       width:38px;
       height:38px;
@@ -524,6 +538,11 @@
       color:var(--muted);
       text-align:center;
     }
+    .footer-credit{
+      margin-top:8px;
+      color:var(--azul-800);
+      font-weight:850;
+    }
     .back-top{
       position:fixed;
       right:18px;
@@ -566,7 +585,10 @@
 
   <nav class="topbar" aria-label="Barra superior">
     <div class="topbar-inner">
-      <div class="brand"><span class="brand-mark">MT</span> Manual Técnico</div>
+      <div class="brand">
+        <span class="brand-logo"><img src="assets/logo_prefeitura_manaus.png" alt="Logo da Prefeitura de Manaus - Gente que trabalha"></span>
+        <span>Manual Técnico</span>
+      </div>
       <div class="top-actions">
         <a class="btn secondary" href="index.html">Voltar ao portal</a>
         <a class="btn secondary" href="metodologia_demanda_escolar_manaus.html">Abrir metodologia</a>
@@ -978,7 +1000,8 @@ $git='C:\Users\Juliane.santos\AppData\Local\GitHubDesktop\app-3.5.12\resources\a
   </div>
 
   <footer class="footer">
-    Manual técnico do projeto Planejamento Educacional Territorial · Manaus/AM · HTML didático para consulta e publicação.
+    <div>Manual técnico do projeto Planejamento Educacional Territorial · Manaus/AM · HTML didático para consulta e publicação.</div>
+    <div class="footer-credit">Desenvolvido por Juliane Santos da Silva, Técnica em Geoprocessamento pela Secretaria Municipal de Educação - SEMED.</div>
   </footer>
 
   <button class="back-top" type="button" aria-label="Voltar ao topo">↑</button>

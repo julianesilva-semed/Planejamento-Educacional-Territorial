@@ -1,120 +1,758 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Manual Técnico - Metodologia de Demanda e Viabilidade Territorial</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manual técnico didático para criação do HTML da metodologia de demanda escolar e viabilidade territorial, com Antigravity, GitHub Desktop e GitHub Pages.">
+  <title>Manual Técnico | Metodologia de Demanda e Viabilidade Territorial</title>
   <style>
-    :root {
-      --blue: #1f4d78;
-      --blue-2: #2e74b5;
-      --ink: #1f2933;
-      --muted: #5f6f7a;
-      --line: #d8e0df;
-      --soft: #f2f4f7;
-      --note: #fff8db;
+    :root{
+      --azul-900:#08233f;
+      --azul-800:#0f355c;
+      --azul-700:#1f4d78;
+      --azul-500:#2e74b5;
+      --verde:#087f78;
+      --verde-2:#0aa58f;
+      --amarelo:#f5b942;
+      --laranja:#f59e0b;
+      --vermelho:#c2410c;
+      --texto:#17202a;
+      --muted:#627386;
+      --linha:#d9e3ea;
+      --fundo:#eef5f7;
+      --card:#ffffff;
+      --soft:#f6fafc;
+      --code:#101827;
+      --shadow:0 18px 45px rgba(8,35,63,.13);
+      --radius:22px;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Calibri, Arial, sans-serif;
-      background: #eef3f7;
-      color: var(--ink);
-      line-height: 1.55;
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--texto);
+      background:
+        radial-gradient(circle at top left, rgba(46,116,181,.16), transparent 34rem),
+        linear-gradient(180deg,#f7fbfd 0%,var(--fundo) 100%);
+      line-height:1.58;
     }
-    header {
-      background: linear-gradient(135deg, #0b2545, #1f4d78 55%, #2e74b5);
-      color: white;
-      padding: 44px 24px;
+
+    a{color:var(--azul-700)}
+    .skip{
+      position:absolute;
+      left:-999px;
+      top:8px;
+      background:#fff;
+      color:var(--azul-900);
+      padding:10px 14px;
+      border-radius:10px;
+      z-index:20;
     }
-    .wrap {
-      width: min(1120px, calc(100% - 32px));
-      margin: 0 auto;
+    .skip:focus{left:8px}
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter:blur(14px);
+      background:rgba(255,255,255,.88);
+      border-bottom:1px solid rgba(217,227,234,.88);
     }
-    header h1 {
-      margin: 0 0 8px;
-      font-size: clamp(2rem, 4vw, 3.25rem);
+    .topbar-inner{
+      width:min(1180px,calc(100% - 32px));
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      min-height:66px;
     }
-    header p {
-      max-width: 920px;
-      margin: 4px 0;
-      color: #e8eef5;
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:900;
+      color:var(--azul-900);
+      letter-spacing:-.02em;
     }
-    main {
-      width: min(1120px, calc(100% - 32px));
-      margin: -24px auto 48px;
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      box-shadow: 0 18px 45px rgba(15, 34, 58, .13);
-      padding: clamp(22px, 4vw, 44px);
+    .brand-mark{
+      width:38px;
+      height:38px;
+      border-radius:13px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      background:linear-gradient(135deg,var(--azul-700),var(--verde));
+      box-shadow:0 10px 24px rgba(8,35,63,.2);
     }
-    h2 {
-      margin-top: 36px;
-      color: var(--blue);
-      border-bottom: 2px solid #e8eef5;
-      padding-bottom: 6px;
+    .top-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
     }
-    h3 {
-      margin-top: 24px;
-      color: var(--blue);
+    .btn{
+      border:0;
+      border-radius:999px;
+      padding:10px 14px;
+      font-weight:800;
+      color:#fff;
+      background:var(--azul-700);
+      text-decoration:none;
+      cursor:pointer;
+      box-shadow:0 10px 20px rgba(31,77,120,.18);
     }
-    p, li { font-size: 1.02rem; }
-    .note {
-      background: var(--note);
-      border-left: 5px solid #e2c044;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 16px 0;
+    .btn.secondary{
+      background:#fff;
+      color:var(--azul-800);
+      border:1px solid var(--linha);
+      box-shadow:none;
     }
-    pre {
-      background: #111827;
-      color: #e5e7eb;
-      padding: 16px;
-      border-radius: 12px;
-      overflow: auto;
-      font-size: .92rem;
+
+    .hero{
+      width:min(1180px,calc(100% - 32px));
+      margin:34px auto 24px;
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:26px;
+      align-items:stretch;
     }
-    code { font-family: Consolas, 'Courier New', monospace; }
-    .table-wrap {
-      overflow-x: auto;
-      margin: 16px 0 22px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
+    .hero-main{
+      border-radius:32px;
+      background:
+        linear-gradient(135deg,rgba(8,35,63,.96),rgba(31,77,120,.94)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.12'%3E%3Cpath d='M10 50h200M10 110h200M10 170h200M50 10v200M110 10v200M170 10v200'/%3E%3Ccircle cx='110' cy='110' r='78'/%3E%3C/g%3E%3C/svg%3E");
+      color:#fff;
+      padding:42px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
     }
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      min-width: 720px;
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      color:#dff7ef;
+      background:rgba(255,255,255,.12);
+      font-weight:850;
+      font-size:.9rem;
     }
-    th, td {
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
+    h1{
+      margin:20px 0 14px;
+      max-width:820px;
+      font-size:clamp(2.2rem,5vw,4.8rem);
+      line-height:.98;
+      letter-spacing:-.065em;
     }
-    th {
-      text-align: left;
-      background: var(--soft);
-      color: #0b2545;
+    .hero-main p{
+      max-width:820px;
+      color:#dbe9f4;
+      font-size:1.12rem;
+      margin:0;
     }
-    footer {
-      width: min(1120px, calc(100% - 32px));
-      margin: 0 auto 40px;
-      color: var(--muted);
-      font-size: .92rem;
+    .hero-meta{
+      display:grid;
+      gap:14px;
+    }
+    .meta-card{
+      background:rgba(255,255,255,.94);
+      border:1px solid var(--linha);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:0 14px 30px rgba(8,35,63,.09);
+    }
+    .meta-card h2{
+      margin:0 0 10px;
+      font-size:1.1rem;
+      color:var(--azul-800);
+    }
+    .meta-list{
+      display:grid;
+      gap:10px;
+      margin:0;
+      padding:0;
+      list-style:none;
+      color:var(--muted);
+      font-size:.96rem;
+    }
+    .meta-list strong{color:var(--texto)}
+    .status-pill{
+      display:inline-flex;
+      margin-top:12px;
+      border-radius:999px;
+      background:#e9f7f2;
+      color:#0f6f62;
+      padding:8px 11px;
+      font-weight:850;
+      font-size:.88rem;
+    }
+
+    .layout{
+      width:min(1180px,calc(100% - 32px));
+      margin:0 auto 54px;
+      display:grid;
+      grid-template-columns:280px 1fr;
+      gap:24px;
+      align-items:start;
+    }
+    aside.nav{
+      position:sticky;
+      top:86px;
+      background:rgba(255,255,255,.9);
+      border:1px solid var(--linha);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 12px 28px rgba(8,35,63,.08);
+    }
+    aside.nav h2{
+      margin:0 0 12px;
+      color:var(--azul-800);
+      font-size:1rem;
+    }
+    aside.nav a{
+      display:flex;
+      gap:9px;
+      align-items:flex-start;
+      text-decoration:none;
+      color:var(--muted);
+      padding:9px 8px;
+      border-radius:12px;
+      font-weight:720;
+      font-size:.94rem;
+    }
+    aside.nav a:hover{
+      color:var(--azul-900);
+      background:#eef6fa;
+    }
+
+    main{
+      display:grid;
+      gap:22px;
+    }
+    section{
+      background:var(--card);
+      border:1px solid var(--linha);
+      border-radius:var(--radius);
+      padding:clamp(22px,3vw,34px);
+      box-shadow:0 12px 28px rgba(8,35,63,.07);
+    }
+    .section-head{
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      margin-bottom:18px;
+    }
+    .num{
+      flex:0 0 auto;
+      width:46px;
+      height:46px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      background:linear-gradient(135deg,var(--azul-700),var(--verde));
+      font-weight:950;
+    }
+    h2{
+      margin:0;
+      color:var(--azul-900);
+      line-height:1.15;
+      letter-spacing:-.035em;
+      font-size:clamp(1.55rem,2.4vw,2.15rem);
+    }
+    h3{
+      color:var(--azul-800);
+      margin:24px 0 8px;
+      font-size:1.18rem;
+    }
+    .lead{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:1.04rem;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:16px;
+    }
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+    }
+    .mini-card{
+      background:var(--soft);
+      border:1px solid #e3edf3;
+      border-radius:18px;
+      padding:18px;
+    }
+    .mini-card h3{
+      margin-top:0;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .mini-card p{margin-bottom:0;color:var(--muted)}
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      border-radius:999px;
+      background:#edf6ff;
+      color:var(--azul-700);
+      font-size:.82rem;
+      font-weight:850;
+      padding:6px 9px;
+      margin:0 6px 8px 0;
+    }
+
+    .steps{
+      counter-reset:step;
+      display:grid;
+      gap:12px;
+      margin-top:16px;
+    }
+    .step{
+      counter-increment:step;
+      display:grid;
+      grid-template-columns:42px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:14px;
+      border-radius:16px;
+      background:#fff;
+      border:1px solid var(--linha);
+    }
+    .step::before{
+      content:counter(step);
+      width:38px;
+      height:38px;
+      display:grid;
+      place-items:center;
+      border-radius:13px;
+      color:var(--azul-900);
+      background:#dfeef5;
+      font-weight:950;
+    }
+
+    .timeline{
+      display:grid;
+      gap:14px;
+      position:relative;
+      margin-top:16px;
+    }
+    .timeline::before{
+      content:"";
+      position:absolute;
+      left:20px;
+      top:16px;
+      bottom:16px;
+      width:3px;
+      background:#dceaf1;
+      border-radius:999px;
+    }
+    .time-item{
+      position:relative;
+      display:grid;
+      grid-template-columns:44px 1fr;
+      gap:12px;
+    }
+    .dot{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      background:var(--verde);
+      font-weight:950;
+      z-index:1;
+      border:4px solid #fff;
+      box-shadow:0 8px 18px rgba(8,35,63,.16);
+    }
+    .time-card{
+      border:1px solid var(--linha);
+      background:#fff;
+      border-radius:17px;
+      padding:15px 16px;
+    }
+    .time-card strong{color:var(--azul-900)}
+    .time-card p{margin:4px 0 0;color:var(--muted)}
+
+    .prompt{
+      margin-top:16px;
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid #263244;
+      background:var(--code);
+      box-shadow:0 16px 30px rgba(8,35,63,.16);
+    }
+    .prompt-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px 14px;
+      color:#dfe7f0;
+      background:#172033;
+      border-bottom:1px solid #263244;
+      font-weight:850;
+    }
+    .copy-btn{
+      border:1px solid #3a4b63;
+      background:#22304a;
+      color:#fff;
+      border-radius:10px;
+      padding:8px 10px;
+      cursor:pointer;
+      font-weight:800;
+    }
+    pre{
+      margin:0;
+      max-height:460px;
+      overflow:auto;
+      padding:18px;
+      color:#dbe7f3;
+      font-size:.92rem;
+      line-height:1.5;
+      white-space:pre-wrap;
+    }
+    code{font-family:Consolas,"Courier New",monospace}
+
+    .callout{
+      border-radius:18px;
+      border:1px solid #f1d690;
+      background:#fff8dc;
+      padding:16px 18px;
+      margin:18px 0;
+    }
+    .callout strong{color:#7a5200}
+
+    .table-wrap{
+      overflow-x:auto;
+      border:1px solid var(--linha);
+      border-radius:18px;
+      margin:16px 0;
+    }
+    table{
+      width:100%;
+      min-width:760px;
+      border-collapse:collapse;
+      background:#fff;
+    }
+    th,td{
+      padding:13px 14px;
+      border-bottom:1px solid var(--linha);
+      text-align:left;
+      vertical-align:top;
+    }
+    th{
+      color:#0b2545;
+      background:#eaf2f7;
+      font-weight:900;
+    }
+    tr:last-child td{border-bottom:0}
+
+    details{
+      border:1px solid var(--linha);
+      border-radius:16px;
+      padding:12px 14px;
+      background:#fff;
+      margin:10px 0;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:900;
+      color:var(--azul-800);
+    }
+    details p{color:var(--muted)}
+
+    .checklist{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:14px;
+    }
+    .check{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      border:1px solid var(--linha);
+      background:#fff;
+      border-radius:16px;
+      padding:13px;
+    }
+    .check span{
+      width:28px;
+      height:28px;
+      border-radius:9px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      background:var(--verde);
+      font-weight:950;
+      flex:0 0 auto;
+    }
+    .check strong{display:block;color:var(--azul-900)}
+    .check small{display:block;color:var(--muted);font-size:.9rem}
+
+    .sources{
+      display:grid;
+      gap:10px;
+      padding:0;
+      margin:16px 0 0;
+      list-style:none;
+    }
+    .sources a{
+      display:block;
+      padding:13px 14px;
+      border:1px solid var(--linha);
+      border-radius:14px;
+      text-decoration:none;
+      background:#fff;
+      font-weight:760;
+    }
+    .sources a:hover{background:#f1f8fb}
+
+    .footer{
+      width:min(1180px,calc(100% - 32px));
+      margin:0 auto 44px;
+      color:var(--muted);
+      text-align:center;
+    }
+    .back-top{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      border:0;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      background:var(--azul-700);
+      cursor:pointer;
+      box-shadow:0 12px 28px rgba(8,35,63,.22);
+    }
+
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .layout{grid-template-columns:1fr}
+      aside.nav{position:relative;top:0}
+      .grid-3{grid-template-columns:1fr}
+    }
+    @media(max-width:740px){
+      .topbar-inner{align-items:flex-start;flex-direction:column;padding:12px 0}
+      .hero-main{padding:28px}
+      .grid-2,.checklist{grid-template-columns:1fr}
+      section{padding:20px}
+    }
+    @media print{
+      .topbar,aside.nav,.back-top,.copy-btn{display:none!important}
+      body{background:#fff}
+      .hero,.layout{width:100%;display:block}
+      section,.hero-main,.meta-card{box-shadow:none;break-inside:avoid}
+      pre{max-height:none}
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <h1>Manual Técnico</h1>
-      <p>Procedimentos para obtenção do HTML da Metodologia de Demanda e Viabilidade Territorial</p>
-      <p><strong>Projeto:</strong> Planejamento Educacional Territorial · <strong>Município:</strong> Manaus/AM · <strong>Data:</strong> 23/06/2026</p>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <nav class="topbar" aria-label="Barra superior">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">MT</span> Manual Técnico</div>
+      <div class="top-actions">
+        <a class="btn secondary" href="index.html">Voltar ao portal</a>
+        <a class="btn secondary" href="metodologia_demanda_escolar_manaus.html">Abrir metodologia</a>
+        <a class="btn" href="modelo_geoportal_demanda_escolar.html">Abrir geoportal</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-main">
+      <span class="eyebrow">🧭 Passo a passo reproduzível</span>
+      <h1>Manual para criar o HTML da metodologia</h1>
+      <p>
+        Guia didático para configurar Antigravity e GitHub, criar a página inicial do projeto,
+        montar o portal da metodologia de demanda e viabilidade territorial e publicar tudo no GitHub Pages.
+      </p>
+    </div>
+    <div class="hero-meta" aria-label="Informações do projeto">
+      <article class="meta-card">
+        <h2>Projeto</h2>
+        <ul class="meta-list">
+          <li><strong>Nome:</strong> Planejamento Educacional Territorial</li>
+          <li><strong>Município:</strong> Manaus/AM</li>
+          <li><strong>Setor:</strong> Geoprocessamento educacional</li>
+          <li><strong>Data de referência:</strong> 24/06/2026</li>
+        </ul>
+        <span class="status-pill">HTML pronto para GitHub Pages</span>
+      </article>
+      <article class="meta-card">
+        <h2>Resultado esperado</h2>
+        <p>
+          Ao final, a equipe terá três páginas navegáveis: portal inicial, metodologia e manual técnico,
+          com possibilidade de integração ao geoportal.
+        </p>
+      </article>
     </div>
   </header>
-  <main>
-    <h2>1. Configuração Inicial: Antigravity e GitHub</h2><p>Esta etapa prepara o ambiente de trabalho para criar, revisar, salvar e publicar os arquivos HTML da metodologia de demanda escolar e viabilidade territorial. A lógica é simples: o Antigravity é usado como ambiente de criação assistida por IA e edição do projeto; o GitHub Desktop é usado para autenticar, versionar e enviar os arquivos para o repositório; o GitHub Pages transforma os arquivos HTML em site público.</p><aside class='note'><strong>Nota:</strong> Observação técnica: o fluxo descrito é aplicável ao Antigravity. No projeto atual, o mesmo padrão de trabalho foi executado em um ambiente de agente de codificação com editor, terminal e navegador, e depois publicado no repositório GitHub informado.</aside><h3>1.1 Instalação e Autenticação do GitHub (GitHub Desktop)</h3><p>O GitHub Desktop facilita a conexão com o GitHub porque já inclui autenticação visual, clonagem de repositórios, controle de alterações, commit, push e fetch sem exigir que a pessoa usuária domine Git por linha de comando.</p><ol><li>Acesse a página oficial do GitHub Desktop e baixe o instalador para Windows.</li><li>Instale o aplicativo e abra o GitHub Desktop.</li><li>Clique em Sign in to GitHub.com e autentique com a conta institucional ou pessoal autorizada.</li><li>Configure nome e e-mail para os commits, caso o aplicativo solicite.</li><li>Clone o repositório do projeto usando a opção File &gt; Clone repository.</li><li>Informe o repositório: https://github.com/julianesilva-semed/Planejamento-Educacional-Territorial.git.</li><li>Escolha a pasta local padrão: C:\Users\Juliane.santos\Documents\GitHub\Planejamento-Educacional-Territorial.</li><li>Confirme se a branch atual é main e se o repositório não apresenta conflitos.</li></ol><div class='table-wrap'><table><thead><tr><th>Item</th><th>Valor utilizado no projeto</th></tr></thead><tbody><tr><td>Repositório remoto</td><td>https://github.com/julianesilva-semed/Planejamento-Educacional-Territorial.git</td></tr><tr><td>Branch principal</td><td>main</td></tr><tr><td>Pasta local do clone</td><td>C:\Users\Juliane.santos\Documents\GitHub\Planejamento-Educacional-Territorial</td></tr><tr><td>Página pública esperada</td><td>https://julianesilva-semed.github.io/Planejamento-Educacional-Territorial/</td></tr></tbody></table></div><h3>1.2 Instalação do Antigravity</h3><p>O Antigravity deve ser instalado a partir da página oficial do produto. Depois da instalação, ele deve ser aberto sobre a pasta do projeto, de preferência a pasta já clonada pelo GitHub Desktop. Isso garante que as alterações feitas pela IA apareçam imediatamente como arquivos modificados no GitHub Desktop.</p><ol><li>Acesse o site oficial do Antigravity: https://antigravity.google/.</li><li>Baixe a versão compatível com Windows.</li><li>Execute o instalador e conclua a configuração inicial.</li><li>Abra o Antigravity e selecione Open Folder ou equivalente.</li><li>Escolha a pasta do repositório clonado no GitHub Desktop.</li><li>Confirme se o Antigravity consegue visualizar os arquivos index.html, metodologia_demanda_escolar_manaus.html e modelo_geoportal_demanda_escolar.html.</li><li>Abra o painel de agente/chat do Antigravity para iniciar os prompts de criação e ajuste.</li></ol><aside class='note'><strong>Nota:</strong> Boa prática: antes de pedir alterações, peça ao Antigravity para listar os arquivos do projeto e explicar o que cada um faz. Isso evita editar a pasta errada.</aside><h3>1.3 Organização inicial da pasta do projeto</h3><p>A pasta do projeto deve conter os arquivos HTML principais e, quando houver mapa, os arquivos GeoJSON usados pelo geoportal. A organização mínima recomendada é a seguinte:</p><div class='table-wrap'><table><thead><tr><th>Arquivo</th><th>Função</th></tr></thead><tbody><tr><td>index.html</td><td>Página inicial ou Portal Hub do projeto.</td></tr><tr><td>metodologia_demanda_escolar_manaus.html</td><td>Página da metodologia de demanda escolar e viabilidade territorial.</td></tr><tr><td>modelo_geoportal_demanda_escolar.html</td><td>Protótipo de geoportal com mapa, camadas e painel analítico.</td></tr><tr><td>zonas_adm_manaus_semef.geojson</td><td>Base GeoJSON bruta com zonas administrativas de Manaus.</td></tr><tr><td>zoneamento_manaus_administrativo.geojson</td><td>Base tratada para uso no geoportal.</td></tr></tbody></table></div><h2>2. Prompt 1: Criar a Página Inicial (Portal Hub)</h2><p>A página inicial funciona como porta de entrada do projeto. Ela não precisa conter toda a metodologia; sua função é orientar o usuário e oferecer acesso rápido aos principais produtos.</p><h3>2.1 Objetivo do Prompt 1</h3><ul><li>Criar uma página HTML chamada index.html.</li><li>Apresentar o projeto Planejamento Educacional Territorial.</li><li>Incluir botões ou cartões de acesso para a metodologia e para o geoportal.</li><li>Explicar que o conteúdo é demonstrativo e que os indicadores do geoportal podem ser substituídos por bases oficiais.</li><li>Preparar a página para funcionar no GitHub Pages.</li></ul><h3>2.2 Prompt sugerido para copiar no Antigravity</h3><pre><code>Crie uma página inicial em HTML chamada index.html para o projeto &quot;Planejamento Educacional Territorial&quot;.
+
+  <div class="layout">
+    <aside class="nav" aria-label="Sumário do manual">
+      <h2>Sumário rápido</h2>
+      <a href="#visao">01 · Visão geral</a>
+      <a href="#configuracao">02 · Configuração inicial</a>
+      <a href="#prompt-1">03 · Prompt 1: Portal Hub</a>
+      <a href="#prompt-2">04 · Prompt 2: Metodologia</a>
+      <a href="#publicacao">05 · Publicação no GitHub</a>
+      <a href="#validacao">06 · Checklist final</a>
+      <a href="#fontes">07 · Fontes</a>
+    </aside>
+
+    <main id="conteudo">
+      <section id="visao">
+        <div class="section-head">
+          <span class="num">01</span>
+          <div>
+            <h2>Visão geral do procedimento</h2>
+            <p class="lead">Pense neste fluxo como uma pequena esteira: preparar ferramentas, criar páginas, validar e publicar.</p>
+          </div>
+        </div>
+
+        <div class="timeline" aria-label="Fluxo resumido">
+          <div class="time-item">
+            <span class="dot">1</span>
+            <div class="time-card">
+              <strong>Preparar o ambiente</strong>
+              <p>Instalar e autenticar GitHub Desktop; instalar o Antigravity; abrir a pasta correta do repositório.</p>
+            </div>
+          </div>
+          <div class="time-item">
+            <span class="dot">2</span>
+            <div class="time-card">
+              <strong>Criar o Portal Hub</strong>
+              <p>Gerar o arquivo <code>index.html</code>, que organiza os links para metodologia, geoportal e manual.</p>
+            </div>
+          </div>
+          <div class="time-item">
+            <span class="dot">3</span>
+            <div class="time-card">
+              <strong>Criar o portal da metodologia</strong>
+              <p>Gerar o arquivo <code>metodologia_demanda_escolar_manaus.html</code> com etapas, dados, análises e fontes.</p>
+            </div>
+          </div>
+          <div class="time-item">
+            <span class="dot">4</span>
+            <div class="time-card">
+              <strong>Publicar</strong>
+              <p>Registrar alterações no GitHub Desktop, enviar para o GitHub e ativar o GitHub Pages.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Ideia central:</strong> o Antigravity ajuda a criar e editar os arquivos; o GitHub Desktop controla as versões;
+          o GitHub Pages permite visualizar o HTML como site, em vez de apenas como código.
+        </div>
+      </section>
+
+      <section id="configuracao">
+        <div class="section-head">
+          <span class="num">02</span>
+          <div>
+            <h2>Configuração Inicial: Antigravity e GitHub</h2>
+            <p class="lead">Esta é a base para evitar retrabalho: ferramenta certa, pasta certa, repositório certo.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="mini-card">
+            <h3>🐙 GitHub Desktop</h3>
+            <p>Usado para clonar o repositório, autenticar a conta, visualizar mudanças, fazer commit e enviar para o GitHub.</p>
+          </article>
+          <article class="mini-card">
+            <h3>🚀 Antigravity</h3>
+            <p>Usado como ambiente assistido por IA para criar, revisar e testar os arquivos HTML do projeto.</p>
+          </article>
+        </div>
+
+        <h3>1. Instalação e autenticação do GitHub Desktop</h3>
+        <div class="steps">
+          <div class="step">Acesse a página oficial do GitHub Desktop e baixe o instalador para Windows.</div>
+          <div class="step">Instale o aplicativo e faça login em <strong>Sign in to GitHub.com</strong>.</div>
+          <div class="step">Configure nome e e-mail de commit, se o aplicativo solicitar.</div>
+          <div class="step">Clone o repositório <code>julianesilva-semed/Planejamento-Educacional-Territorial</code>.</div>
+          <div class="step">Confirme se a branch ativa é <code>main</code> e se o repositório está sem conflitos.</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Item</th><th>Valor usado no projeto</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Repositório remoto</td><td><code>https://github.com/julianesilva-semed/Planejamento-Educacional-Territorial.git</code></td></tr>
+              <tr><td>Branch principal</td><td><code>main</code></td></tr>
+              <tr><td>Pasta local do clone</td><td><code>C:\Users\Juliane.santos\Documents\GitHub\Planejamento-Educacional-Territorial</code></td></tr>
+              <tr><td>Site esperado</td><td><code>https://julianesilva-semed.github.io/Planejamento-Educacional-Territorial/</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Instalação do Antigravity</h3>
+        <div class="steps">
+          <div class="step">Acesse o site oficial: <a href="https://antigravity.google/" target="_blank" rel="noopener">https://antigravity.google/</a>.</div>
+          <div class="step">Baixe e instale a versão compatível com Windows.</div>
+          <div class="step">Abra o Antigravity e escolha a opção de abrir pasta do projeto.</div>
+          <div class="step">Selecione a pasta clonada pelo GitHub Desktop.</div>
+          <div class="step">Confira se aparecem os arquivos <code>index.html</code>, <code>metodologia_demanda_escolar_manaus.html</code> e <code>modelo_geoportal_demanda_escolar.html</code>.</div>
+        </div>
+
+        <div class="callout">
+          <strong>Boa prática:</strong> antes de pedir qualquer alteração, solicite ao Antigravity:
+          “Liste os arquivos do projeto e explique a função de cada um”. É simples, mas salva vidas digitais.
+        </div>
+      </section>
+
+      <section id="prompt-1">
+        <div class="section-head">
+          <span class="num">03</span>
+          <div>
+            <h2>Prompt 1: Criar a Página Inicial, o Portal Hub</h2>
+            <p class="lead">A página inicial é a recepção do projeto. Ela deve orientar, não sobrecarregar.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="mini-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Criar o arquivo <code>index.html</code> com acesso rápido à metodologia, ao geoportal e ao manual técnico.</p>
+          </article>
+          <article class="mini-card">
+            <h3>👥 Público</h3>
+            <p>Equipe técnica, gestores e demais pessoas que precisam entender os produtos do estudo.</p>
+          </article>
+          <article class="mini-card">
+            <h3>✅ Validação</h3>
+            <p>Os links precisam abrir corretamente no computador local e depois no GitHub Pages.</p>
+          </article>
+        </div>
+
+        <h3>Prompt sugerido</h3>
+        <div class="prompt">
+          <div class="prompt-head">
+            <span>Copie e cole no Antigravity</span>
+            <button class="copy-btn" data-copy="#promptHub">Copiar prompt</button>
+          </div>
+          <pre><code id="promptHub">Crie uma página inicial em HTML chamada index.html para o projeto "Planejamento Educacional Territorial".
 
 Contexto:
 - O projeto é da Secretaria Municipal de Educação de Manaus, setor de geoprocessamento.
@@ -124,13 +762,63 @@ Requisitos da página:
 1. Usar HTML, CSS e JavaScript no próprio arquivo, sem dependências externas obrigatórias.
 2. Criar um visual institucional, limpo e didático.
 3. Incluir título, subtítulo e breve explicação do projeto.
-4. Criar dois cartões principais:
+4. Criar três cartões principais:
    - Abrir metodologia: metodologia_demanda_escolar_manaus.html
    - Abrir geoportal: modelo_geoportal_demanda_escolar.html
-5. Incluir observação de que os dados demonstrativos devem ser substituídos por dados oficiais da SEMED, IBGE, INEP, Implurb e demais órgãos municipais.
+   - Abrir manual técnico: manual_tecnico_metodologia_demanda.html
+5. Incluir observação de que os dados demonstrativos devem ser substituídos por dados oficiais.
 6. Garantir que os links funcionem quando publicados no GitHub Pages.
-7. Ao final, explique quais arquivos foram criados ou alterados.
-        </code></pre><h3>2.3 Resultado esperado</h3><p>Após executar o prompt, o arquivo index.html deve abrir no navegador e apresentar uma tela inicial com links para a metodologia e para o geoportal. No GitHub Pages, o endereço principal do projeto deve abrir automaticamente esse arquivo.</p><h3>2.4 Validação do Portal Hub</h3><ul><li>Abrir index.html no navegador local.</li><li>Clicar no link da metodologia e confirmar abertura correta.</li><li>Clicar no link do geoportal e confirmar abertura correta.</li><li>Verificar se o texto não promete dados reais quando os indicadores forem simulados.</li><li>Conferir se a página se adapta a telas menores.</li></ul><h2>3. Prompt 2: Criar o Portal da Metodologia</h2><p>O portal da metodologia é a página principal de explicação técnica. Ele deve transformar o estudo de demanda escolar em uma sequência compreensível de etapas, dados, análises, indicadores e produtos esperados.</p><h3>3.1 Objetivo do Prompt 2</h3><ul><li>Criar ou revisar o arquivo metodologia_demanda_escolar_manaus.html.</li><li>Explicar a metodologia em linguagem didática, mas tecnicamente consistente.</li><li>Separar análise de demanda, oferta, acessibilidade, prioridade territorial e viabilidade de terrenos.</li><li>Indicar quais informações devem ser coletadas em cada etapa.</li><li>Registrar fontes oficiais e bases recomendadas.</li></ul><h3>3.2 Prompt sugerido para copiar no Antigravity</h3><pre><code>Crie uma página HTML chamada metodologia_demanda_escolar_manaus.html para apresentar, de forma didática e técnica, uma metodologia de análise de demanda escolar e viabilidade territorial para implantação de novas unidades educacionais em Manaus.
+7. Ao final, explique quais arquivos foram criados ou alterados.</code></pre>
+        </div>
+
+        <h3>Como saber se funcionou?</h3>
+        <div class="checklist">
+          <div class="check"><span>✓</span><div><strong>Abre no navegador</strong><small>O arquivo <code>index.html</code> carrega sem erro.</small></div></div>
+          <div class="check"><span>✓</span><div><strong>Links funcionam</strong><small>Metodologia, geoportal e manual abrem corretamente.</small></div></div>
+          <div class="check"><span>✓</span><div><strong>Texto claro</strong><small>A página explica o projeto sem entrar em detalhes excessivos.</small></div></div>
+          <div class="check"><span>✓</span><div><strong>Responsivo</strong><small>O layout funciona em notebook e telas menores.</small></div></div>
+        </div>
+      </section>
+
+      <section id="prompt-2">
+        <div class="section-head">
+          <span class="num">04</span>
+          <div>
+            <h2>Prompt 2: Criar o Portal da Metodologia</h2>
+            <p class="lead">Aqui o estudo técnico vira uma página consultável, com etapas, dados, análises e produtos esperados.</p>
+          </div>
+        </div>
+
+        <h3>O que o portal da metodologia precisa explicar?</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Etapa</th>
+                <th>Pergunta respondida</th>
+                <th>Análise principal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Dados</td><td>Quais bases existem e estão confiáveis?</td><td>Auditoria, padronização e geocodificação.</td></tr>
+              <tr><td>2. Demanda</td><td>Onde há mais crianças ou estudantes sem atendimento adequado?</td><td>Projeção populacional, matrícula, fila, déficit e crescimento urbano.</td></tr>
+              <tr><td>3. Oferta</td><td>Onde estão as escolas e qual capacidade elas têm?</td><td>Capacidade física, turnos, vagas, turmas, infraestrutura e raio de atendimento.</td></tr>
+              <tr><td>4. Acessibilidade</td><td>Quanto o estudante precisa se deslocar?</td><td>Tempo de caminhada, transporte, barreiras físicas e análise de rede.</td></tr>
+              <tr><td>5. Prioridade</td><td>Quais áreas precisam de intervenção primeiro?</td><td>Índice multicritério com demanda, vulnerabilidade, oferta e acessibilidade.</td></tr>
+              <tr><td>6. Intervenção</td><td>Construir, ampliar, alugar ou reorganizar?</td><td>Cenários de atendimento e custo-benefício territorial.</td></tr>
+              <tr><td>7. Terrenos</td><td>Quais áreas são viáveis para implantação?</td><td>Restrições urbanísticas, ambientais, fundiárias, risco e acessibilidade.</td></tr>
+              <tr><td>8. Validação</td><td>A decisão é tecnicamente defensável?</td><td>Revisão intersetorial, mapas finais e matriz de decisão.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Prompt sugerido</h3>
+        <div class="prompt">
+          <div class="prompt-head">
+            <span>Copie e cole no Antigravity</span>
+            <button class="copy-btn" data-copy="#promptMetodologia">Copiar prompt</button>
+          </div>
+          <pre><code id="promptMetodologia">Crie uma página HTML chamada metodologia_demanda_escolar_manaus.html para apresentar, de forma didática e técnica, uma metodologia de análise de demanda escolar e viabilidade territorial para implantação de novas unidades educacionais em Manaus.
 
 Contexto:
 - Usuária trabalha na Secretaria Municipal de Educação de Manaus, setor de geoprocessamento.
@@ -162,30 +850,159 @@ Inclua uma seção de fontes e bases de dados, considerando:
 - bases geográficas municipais;
 - dados de transporte, risco ambiental, expansão urbana e equipamentos públicos.
 
-Use HTML, CSS e JavaScript no próprio arquivo. A página deve ter visual limpo, navegação por seções, cartões explicativos e linguagem acessível para equipe técnica e gestores.
-        </code></pre><h3>3.3 Etapas técnicas que a metodologia deve apresentar</h3><div class='table-wrap'><table><thead><tr><th>Etapa</th><th>Pergunta respondida</th><th>Análise principal</th></tr></thead><tbody><tr><td>1. Dados</td><td>Quais bases existem e estão confiáveis?</td><td>Auditoria, padronização e geocodificação.</td></tr><tr><td>2. Demanda</td><td>Onde há mais crianças ou estudantes sem atendimento adequado?</td><td>Projeção populacional, matrícula, fila, déficit e crescimento urbano.</td></tr><tr><td>3. Oferta</td><td>Onde estão as escolas e qual capacidade elas têm?</td><td>Capacidade física, turnos, vagas, turmas, infraestrutura e raio de atendimento.</td></tr><tr><td>4. Acessibilidade</td><td>Quanto o estudante precisa se deslocar?</td><td>Tempo de caminhada, transporte, barreiras físicas e análise de rede.</td></tr><tr><td>5. Prioridade</td><td>Quais áreas precisam de intervenção primeiro?</td><td>Índice multicritério com demanda, vulnerabilidade, oferta e acessibilidade.</td></tr><tr><td>6. Intervenção</td><td>É preciso construir escola, ampliar, alugar ou reorganizar?</td><td>Cenários de atendimento e custo-benefício territorial.</td></tr><tr><td>7. Terrenos</td><td>Quais áreas são viáveis para implantação?</td><td>Restrições urbanísticas, ambientais, fundiárias, risco e acessibilidade.</td></tr><tr><td>8. Validação</td><td>A decisão é tecnicamente defensável?</td><td>Revisão com setores responsáveis, mapas finais e matriz de decisão.</td></tr></tbody></table></div><h3>3.4 Informações necessárias para alimentar a metodologia</h3><ul><li>Dados populacionais por faixa etária, preferencialmente por setor censitário, grade estatística ou bairro.</li><li>Matrículas por escola, etapa de ensino, turno, série/ano e endereço dos estudantes, respeitando regras de proteção de dados pessoais.</li><li>Capacidade de atendimento das escolas existentes, incluindo salas, turnos, vagas, turmas e restrições físicas.</li><li>Localização das escolas, CMEIs, terrenos públicos, equipamentos públicos e áreas de expansão urbana.</li><li>Camadas de malha viária, hidrografia, áreas de risco, áreas protegidas, zoneamento urbano e restrições legais.</li><li>Dados de vulnerabilidade social, renda, ocupações, novos empreendimentos habitacionais e crescimento populacional.</li><li>Parâmetros técnicos de distância, tempo de deslocamento, tamanho de terreno e padrões construtivos.</li></ul><h2>4. Interação entre Antigravity e GitHub para Publicação</h2><p>Depois que o Antigravity cria ou altera os arquivos, o GitHub Desktop deve mostrar esses arquivos como alterações locais. A publicação acontece em duas camadas: primeiro o envio dos arquivos para o repositório; depois a ativação do GitHub Pages para visualizar os HTMLs como site.</p><h3>4.1 Fluxo de trabalho recomendado</h3><ol><li>Abrir a pasta do repositório no Antigravity.</li><li>Executar o Prompt 1 e validar o index.html no navegador.</li><li>Executar o Prompt 2 e validar metodologia_demanda_escolar_manaus.html.</li><li>Se houver geoportal, validar modelo_geoportal_demanda_escolar.html e os arquivos GeoJSON.</li><li>Abrir o GitHub Desktop e conferir a lista de arquivos modificados.</li><li>Escrever uma mensagem de commit clara, por exemplo: Adiciona manual e metodologia de demanda escolar.</li><li>Clicar em Commit to main.</li><li>Clicar em Push origin para enviar ao GitHub.</li><li>No GitHub, acessar Settings &gt; Pages e publicar a branch main na pasta /(root).</li><li>Abrir a URL do GitHub Pages e testar os links.</li></ol><h3>4.2 Comandos equivalentes no terminal</h3><p>Quando necessário, o mesmo fluxo pode ser conferido pelo terminal. No computador usado neste projeto, o Git disponível estava dentro da instalação do GitHub Desktop.</p><pre><code># Entrar na pasta do repositório clonado
-cd &quot;C:\Users\Juliane.santos\Documents\GitHub\Planejamento-Educacional-Territorial&quot;
+Use HTML, CSS e JavaScript no próprio arquivo. A página deve ter visual limpo, navegação por seções, cartões explicativos e linguagem acessível para equipe técnica e gestores.</code></pre>
+        </div>
 
-# Caminho do Git embutido no GitHub Desktop
-$git=&#x27;C:\Users\Juliane.santos\AppData\Local\GitHubDesktop\app-3.5.12\resources\app\git\cmd\git.exe&#x27;
+        <h3>Dados que alimentam a metodologia</h3>
+        <div class="grid-2">
+          <article class="mini-card">
+            <h3>📍 Dados territoriais</h3>
+            <p>Setores censitários, bairros, zonas administrativas, malha viária, hidrografia, áreas de risco, zoneamento urbano e terrenos públicos.</p>
+          </article>
+          <article class="mini-card">
+            <h3>🏫 Dados educacionais</h3>
+            <p>Matrículas, escolas existentes, capacidade de atendimento, salas, turnos, etapas de ensino, filas e endereço dos estudantes.</p>
+          </article>
+          <article class="mini-card">
+            <h3>👶 Dados populacionais</h3>
+            <p>População por faixa etária, crescimento urbano, novos empreendimentos, vulnerabilidade social e projeções de demanda.</p>
+          </article>
+          <article class="mini-card">
+            <h3>⚖️ Dados de viabilidade</h3>
+            <p>Restrições ambientais, fundiárias, urbanísticas, acessibilidade, declividade, risco, disponibilidade de infraestrutura e padrão construtivo.</p>
+          </article>
+        </div>
+      </section>
 
-# Conferir situação do repositório
-&amp; $git status -sb
-&amp; $git remote -v
-&amp; $git branch --show-current
+      <section id="publicacao">
+        <div class="section-head">
+          <span class="num">05</span>
+          <div>
+            <h2>Interação entre Antigravity e GitHub para publicação</h2>
+            <p class="lead">Depois que o HTML está pronto, vem a parte de registrar, enviar e publicar como site.</p>
+          </div>
+        </div>
 
-# Adicionar arquivos
-&amp; $git add index.html metodologia_demanda_escolar_manaus.html modelo_geoportal_demanda_escolar.html
+        <div class="steps">
+          <div class="step">Abra a pasta do repositório no Antigravity.</div>
+          <div class="step">Crie ou revise os arquivos HTML.</div>
+          <div class="step">Teste localmente no navegador: <code>index.html</code>, metodologia e manual.</div>
+          <div class="step">Abra o GitHub Desktop e veja os arquivos modificados.</div>
+          <div class="step">Escreva uma mensagem de commit clara, por exemplo: <strong>Atualiza manual técnico em HTML</strong>.</div>
+          <div class="step">Clique em <strong>Commit to main</strong>.</div>
+          <div class="step">Clique em <strong>Push origin</strong> para enviar ao GitHub.</div>
+          <div class="step">No GitHub, ative ou confira o GitHub Pages em <strong>Settings &gt; Pages</strong>.</div>
+        </div>
 
-# Criar commit
-&amp; $git commit -m &quot;Adiciona metodologia de demanda e portal do projeto&quot;
+        <details>
+          <summary>Comandos equivalentes no terminal</summary>
+          <div class="prompt">
+            <div class="prompt-head">
+              <span>PowerShell</span>
+              <button class="copy-btn" data-copy="#cmdGit">Copiar comandos</button>
+            </div>
+            <pre><code id="cmdGit">cd "C:\Users\Juliane.santos\Documents\GitHub\Planejamento-Educacional-Territorial"
 
-# Enviar para o GitHub
-&amp; $git push origin main
-        </code></pre><h3>4.3 Por que o HTML não aparece como site diretamente no GitHub?</h3><p>Ao clicar em um arquivo .html dentro do repositório, o GitHub normalmente mostra o código-fonte. Isso é esperado. Para visualizar a página como site, é necessário usar o GitHub Pages. Depois de ativado, o endereço público deve ser:</p><pre><code>https://julianesilva-semed.github.io/Planejamento-Educacional-Territorial/</code></pre><h3>4.4 Ativação do GitHub Pages</h3><ol><li>Abrir o repositório no navegador.</li><li>Clicar em Settings.</li><li>No menu lateral, clicar em Pages.</li><li>Em Source, selecionar Deploy from a branch.</li><li>Em Branch, selecionar main.</li><li>Em Folder, selecionar /(root).</li><li>Clicar em Save.</li><li>Aguardar alguns minutos até o GitHub gerar a página.</li><li>Abrir a URL publicada e testar index.html, metodologia e geoportal.</li></ol><h2>5. Checklist final de validação</h2><div class='table-wrap'><table><thead><tr><th>Verificação</th><th>Resultado esperado</th></tr></thead><tbody><tr><td>GitHub Desktop autenticado</td><td>Conta logada e repositório aberto.</td></tr><tr><td>Antigravity aberto na pasta correta</td><td>Arquivos do projeto visíveis no editor.</td></tr><tr><td>index.html</td><td>Abre como página inicial e linka metodologia e geoportal.</td></tr><tr><td>metodologia_demanda_escolar_manaus.html</td><td>Apresenta etapas, dados, análises, indicadores e fontes.</td></tr><tr><td>modelo_geoportal_demanda_escolar.html</td><td>Carrega o mapa/protótipo e permite interação básica.</td></tr><tr><td>Commit criado</td><td>Histórico registra a alteração com mensagem clara.</td></tr><tr><td>Push realizado</td><td>Arquivos aparecem no GitHub remoto.</td></tr><tr><td>GitHub Pages ativo</td><td>Página pública abre como site, não como código.</td></tr></tbody></table></div><h2>6. Fontes utilizadas e bases recomendadas</h2><p>As fontes abaixo sustentam tanto o procedimento de publicação quanto a metodologia técnica de demanda e viabilidade territorial.</p><ul><li>Google Antigravity - documentação e download oficial: https://antigravity.google/ e https://antigravity.google/docs</li><li>Codelab Google Antigravity - primeiros passos: https://codelabs.developers.google.com/getting-started-google-antigravity</li><li>GitHub Docs - GitHub Desktop: https://docs.github.com/en/desktop</li><li>GitHub Pages: https://pages.github.com/</li><li>IBGE - Censo Demográfico 2022: https://www.ibge.gov.br/estatisticas/sociais/rendimento-despesa-e-consumo/22827-censo-demografico-2022.html</li><li>INEP - Microdados do Censo Escolar: https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar</li><li>SEMEF/IPAAM - Zonas Administrativas de Manaus: https://gis.ipaam.am.gov.br/server/rest/services/01_Publicacoes_MPF/zonas_adm_manaus_semef/FeatureServer/7</li><li>Implurb/Prefeitura de Manaus - mapas urbanísticos e anexos do Plano Diretor: https://www.manaus.am.gov.br/implurb/</li><li>FNDE - orientações técnicas para infraestrutura escolar: https://www.gov.br/fnde/pt-br</li></ul><h2>7. Encerramento</h2><p>Com esse procedimento, a equipe consegue reproduzir o processo completo: configurar ferramentas, gerar a página inicial, montar o portal metodológico, versionar os arquivos e publicar a visualização pelo GitHub Pages. O ponto mais importante é manter a separação entre metodologia, protótipo demonstrativo e dados oficiais. A metodologia pode ser estável; os indicadores devem ser atualizados sempre que novas bases forem incorporadas.</p>
-  </main>
-  <footer>
-    Repositório do projeto: <a href="https://github.com/julianesilva-semed/Planejamento-Educacional-Territorial.git">https://github.com/julianesilva-semed/Planejamento-Educacional-Territorial.git</a>
+$git='C:\Users\Juliane.santos\AppData\Local\GitHubDesktop\app-3.5.12\resources\app\git\cmd\git.exe'
+
+& $git status -sb
+& $git add index.html manual_tecnico_metodologia_demanda.html
+& $git commit -m "Atualiza manual técnico em HTML"
+& $git push origin main</code></pre>
+          </div>
+        </details>
+
+        <h3>Por que o HTML aparece como código no GitHub?</h3>
+        <p>
+          Dentro do repositório, o GitHub mostra arquivos <code>.html</code> como código-fonte. Para visualizar como página,
+          é preciso usar o GitHub Pages. O endereço esperado do projeto é:
+        </p>
+        <p><span class="tag">GitHub Pages</span> <code>https://julianesilva-semed.github.io/Planejamento-Educacional-Territorial/</code></p>
+
+        <h3>Ativação do GitHub Pages</h3>
+        <div class="steps">
+          <div class="step">Abra o repositório no navegador.</div>
+          <div class="step">Clique em <strong>Settings</strong>.</div>
+          <div class="step">No menu lateral, clique em <strong>Pages</strong>.</div>
+          <div class="step">Em <strong>Source</strong>, selecione <strong>Deploy from a branch</strong>.</div>
+          <div class="step">Em <strong>Branch</strong>, selecione <code>main</code>.</div>
+          <div class="step">Em <strong>Folder</strong>, selecione <code>/(root)</code>.</div>
+          <div class="step">Clique em <strong>Save</strong> e aguarde alguns minutos.</div>
+        </div>
+      </section>
+
+      <section id="validacao">
+        <div class="section-head">
+          <span class="num">06</span>
+          <div>
+            <h2>Checklist final de validação</h2>
+            <p class="lead">Antes de considerar pronto, passe por esta lista. Ela é o “cinto de segurança” do processo.</p>
+          </div>
+        </div>
+
+        <div class="checklist">
+          <div class="check"><span>✓</span><div><strong>GitHub Desktop autenticado</strong><small>Conta logada e repositório correto aberto.</small></div></div>
+          <div class="check"><span>✓</span><div><strong>Antigravity na pasta certa</strong><small>Arquivos do projeto visíveis no editor.</small></div></div>
+          <div class="check"><span>✓</span><div><strong>Portal Hub validado</strong><small><code>index.html</code> abre e direciona corretamente.</small></div></div>
+          <div class="check"><span>✓</span><div><strong>Metodologia validada</strong><small>Etapas, dados, análises, indicadores e fontes estão descritos.</small></div></div>
+          <div class="check"><span>✓</span><div><strong>Manual validado</strong><small>Este HTML abre, tem navegação clara e prompts copiáveis.</small></div></div>
+          <div class="check"><span>✓</span><div><strong>Commit criado</strong><small>Mensagem clara registrada no histórico.</small></div></div>
+          <div class="check"><span>✓</span><div><strong>Push realizado</strong><small>Arquivos aparecem no repositório remoto.</small></div></div>
+          <div class="check"><span>✓</span><div><strong>GitHub Pages ativo</strong><small>Site abre como página, não apenas como código.</small></div></div>
+        </div>
+      </section>
+
+      <section id="fontes">
+        <div class="section-head">
+          <span class="num">07</span>
+          <div>
+            <h2>Fontes utilizadas e bases recomendadas</h2>
+            <p class="lead">Referências para instalação, publicação e embasamento técnico da metodologia.</p>
+          </div>
+        </div>
+
+        <ul class="sources">
+          <li><a href="https://antigravity.google/" target="_blank" rel="noopener">Google Antigravity — página oficial</a></li>
+          <li><a href="https://antigravity.google/docs" target="_blank" rel="noopener">Google Antigravity — documentação</a></li>
+          <li><a href="https://codelabs.developers.google.com/getting-started-google-antigravity" target="_blank" rel="noopener">Codelab Google Antigravity — primeiros passos</a></li>
+          <li><a href="https://docs.github.com/en/desktop" target="_blank" rel="noopener">GitHub Docs — GitHub Desktop</a></li>
+          <li><a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a></li>
+          <li><a href="https://www.ibge.gov.br/estatisticas/sociais/rendimento-despesa-e-consumo/22827-censo-demografico-2022.html" target="_blank" rel="noopener">IBGE — Censo Demográfico 2022</a></li>
+          <li><a href="https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar" target="_blank" rel="noopener">INEP — Microdados do Censo Escolar</a></li>
+          <li><a href="https://gis.ipaam.am.gov.br/server/rest/services/01_Publicacoes_MPF/zonas_adm_manaus_semef/FeatureServer/7" target="_blank" rel="noopener">SEMEF/IPAAM — Zonas Administrativas de Manaus</a></li>
+          <li><a href="https://www.manaus.am.gov.br/implurb/" target="_blank" rel="noopener">Implurb / Prefeitura de Manaus — bases urbanísticas e Plano Diretor</a></li>
+          <li><a href="https://www.gov.br/fnde/pt-br" target="_blank" rel="noopener">FNDE — orientações técnicas para infraestrutura escolar</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    Manual técnico do projeto Planejamento Educacional Territorial · Manaus/AM · HTML didático para consulta e publicação.
   </footer>
+
+  <button class="back-top" type="button" aria-label="Voltar ao topo">↑</button>
+
+  <script>
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const target = document.querySelector(button.dataset.copy);
+        if (!target) return;
+        const original = button.textContent;
+        try {
+          await navigator.clipboard.writeText(target.innerText);
+          button.textContent = "Copiado!";
+          setTimeout(() => button.textContent = original, 1600);
+        } catch (error) {
+          button.textContent = "Selecione e copie";
+          setTimeout(() => button.textContent = original, 1800);
+        }
+      });
+    });
+
+    document.querySelector(".back-top").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
 </body>
 </html>
